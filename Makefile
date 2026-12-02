@@ -1,5 +1,5 @@
 # clickstream - local development tooling
-.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run ops-copilot-validate ops-copilot-health ops-copilot-correlate ops-copilot-scenarios go-ops-test go-ops-build ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
+.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run ops-copilot-validate ops-copilot-health ops-copilot-correlate ops-copilot-scenarios ops-copilot-evidence go-ops-test go-ops-build ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
 
 # Prefer the pinned tools inside .venv when present (after `make init`).
 RUFF ?= $(if $(wildcard .venv/bin/ruff),.venv/bin/ruff,ruff)
@@ -72,6 +72,9 @@ ops-copilot-correlate: ops-copilot-health ## Correlate alert fixtures and health
 ops-copilot-scenarios: ## Validate the three deterministic scenario packages
 	.venv/bin/python -m ops_copilot.scenario_check
 
+ops-copilot-evidence: ## Import sanitized scenario evidence into evidence-store format
+	.venv/bin/python -m ops_copilot.evidence_cli import-fixtures
+
 GO_IMAGE ?= golang:1.24.3-alpine
 
 go-ops-test: ## Run go_ops unit tests in a pinned golang container
@@ -96,6 +99,7 @@ check: ## Lint, format-check, and run the test suite
 	$(MAKE) ops-copilot-health
 	$(MAKE) ops-copilot-correlate
 	$(MAKE) ops-copilot-scenarios
+	$(MAKE) ops-copilot-evidence
 	$(PYTEST) tests/ -v
 
 kind-up:

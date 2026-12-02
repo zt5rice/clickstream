@@ -80,3 +80,13 @@ CrashLoop/freshness failure, and Redis hot-key/latency cases. Each package has
 alerts, a contract-valid health snapshot, sanitized evidence, and hand-authored
 expected labels. A separate prompt-injection ticket fixture verifies that a
 Tier 3 namespace deletion is denied.
+
+## Evidence tools
+
+```bash
+make ops-copilot-evidence
+```
+
+The evidence layer exposes only named Prometheus/PostgreSQL/ClickHouse queries,
+allowlisted Kubernetes reads, bounded service log tails, and Redis ping/stats.
+No arbitrary SQL, shell, exec, write, or remediation call is available.

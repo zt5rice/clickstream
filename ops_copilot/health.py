@@ -45,6 +45,8 @@ class CollectorConfig:
     clickhouse_user: str = "click"
     clickhouse_password: str = "click"
     clickhouse_database: str = "olap"
+    redis_host: str = "localhost"
+    redis_port: int = 6379
     kafka_bootstrap_servers: str = "localhost:9092"
     kubernetes_namespace: str = "clickstream"
     timeout_seconds: float = 5.0
@@ -67,6 +69,8 @@ class CollectorConfig:
             clickhouse_user=os.environ.get("CLICKHOUSE_USER", "click"),
             clickhouse_password=os.environ.get("CLICKHOUSE_PASSWORD", "click"),
             clickhouse_database=os.environ.get("CLICKHOUSE_DATABASE", "olap"),
+            redis_host=os.environ.get("REDIS_HOST", "localhost"),
+            redis_port=int(os.environ.get("REDIS_PORT", "6379")),
             kafka_bootstrap_servers=os.environ.get("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092"),
             kubernetes_namespace=os.environ.get("KUBERNETES_NAMESPACE", "clickstream"),
             timeout_seconds=float(os.environ.get("OPS_COPILOT_TIMEOUT_SECONDS", "5")),

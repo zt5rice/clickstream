@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstream.local/schemas/tool-call.schema.json",
+  "title": "Clickstream read-only evidence tool call",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tool",
+    "arguments"
+  ],
+  "properties": {
+    "tool": {
+      "enum": [
+        "query_prometheus",
+        "query_postgres",
+        "query_clickhouse",
+        "get_k8s_state",
+        "get_recent_logs",
+        "get_redis_health"
+      ]
+    },
+    "arguments": {
+      "type": "object"
+    }
+  }
+}
