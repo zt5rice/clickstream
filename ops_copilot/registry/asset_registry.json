@@ -1,0 +1,479 @@
+{
+  "schema_version": "1.0",
+  "registry_version": "2026-12-01",
+  "project": "clickstream",
+  "assets": [
+    {
+      "asset_id": "producer",
+      "display_name": "Clickstream event producer",
+      "asset_type": "service",
+      "layer": "raw",
+      "owner": "data-platform",
+      "description": "Deterministic simulator that writes click events into Kafka.",
+      "upstream": [],
+      "downstream": [
+        "clicks.raw"
+      ],
+      "checks": [
+        {
+          "check_id": "producer.heartbeat_age",
+          "kind": "freshness",
+          "source": "logs",
+          "query_ref": "producer.log.last_event_age_seconds",
+          "unit": "seconds",
+          "threshold": {
+            "operator": "lte",
+            "value": 30
+          },
+          "severity": "critical",
+          "description": "The producer must emit events recently."
+        }
+      ]
+    },
+    {
+      "asset_id": "clicks.raw",
+      "display_name": "Raw click events topic",
+      "asset_type": "stream",
+      "layer": "raw",
+      "owner": "data-platform",
+      "description": "Primary Kafka topic consumed by Spark Structured Streaming.",
+      "upstream": [
+        "producer"
+      ],
+      "downstream": [
+        "spark.streaming"
+      ],
+      "checks": [
+        {
+          "check_id": "clicks.raw.throughput",
+          "kind": "volume",
+          "source": "prometheus",
+          "query_ref": "sum(rate(kafka_topic_partition_current_offset{topic=\"clicks.raw\"}[1m]))",
+          "unit": "events_per_second",
+          "threshold": {
+            "operator": "gte",
+            "value": 1
+          },
+          "severity": "warning",
+          "description": "Raw events must continue flowing into Kafka."
+        },
+        {
+          "check_id": "clicks.raw.availability",
+          "kind": "availability",
+          "source": "kafka",
+          "query_ref": "kafka:topic:clicks.raw",
+          "unit": "boolean",
+          "threshold": {
+            "operator": "eq",
+            "value": true
+          },
+          "severity": "critical",
+          "description": "The raw topic must exist and be reachable."
+        }
+      ]
+    },
+    {
+      "asset_id": "clicks.dlq",
+      "display_name": "Clickstream dead-letter topic",
+      "asset_type": "stream",
+      "layer": "raw",
+      "owner": "data-platform",
+      "description": "Kafka topic containing events that failed parsing.",
+      "upstream": [
+        "spark.streaming"
+      ],
+      "downstream": [],
+      "checks": [
+        {
+          "check_id": "clicks.dlq.depth",
+          "kind": "depth",
+          "source": "prometheus",
+          "query_ref": "sum(kafka_topic_end_offset{topic=\"clicks.dlq\"})",
+          "unit": "count",
+          "threshold": {
+            "operator": "lte",
+            "value": 0
+          },
+          "severity": "critical",
+          "description": "The dead-letter topic should remain empty in a healthy run."
+        }
+      ]
+    },
+    {
+      "asset_id": "spark.streaming",
+      "display_name": "Spark Structured Streaming job",
+      "asset_type": "job",
+      "layer": "processing",
+      "owner": "data-platform",
+      "description": "Streaming job that parses, windows, and routes clickstream events.",
+      "upstream": [
+        "clicks.raw"
+      ],
+      "downstream": [
+        "clicks.dlq",
+        "curated.page_views_1m",
+        "curated.campaign_stats_1m",
+        "olap.clicks",
+        "olap.page_views_1m"
+      ],
+      "checks": [
+        {
+          "check_id": "spark.streaming.availability",
+          "kind": "availability",
+          "source": "kubernetes",
+          "query_ref": "deployment/clickstream-spark-submit",
+          "unit": "boolean",
+          "threshold": {
+            "operator": "eq",
+            "value": true
+          },
+          "severity": "critical",
+          "description": "The Spark streaming workload must be running and ready."
+        }
+      ]
+    },
+    {
+      "asset_id": "curated.page_views_1m",
+      "display_name": "Curated page views (1 minute)",
+      "asset_type": "table",
+      "layer": "curated",
+      "owner": "data-platform",
+      "description": "PostgreSQL one-minute page-view aggregates written by Spark.",
+      "upstream": [
+        "spark.streaming"
+      ],
+      "downstream": [
+        "dbt.daily_marts",
+        "api"
+      ],
+      "checks": [
+        {
+          "check_id": "curated.page_views_1m.freshness",
+          "kind": "freshness",
+          "source": "postgres",
+          "query_ref": "curated.page_views_1m:max(window_start)",
+          "unit": "seconds",
+          "threshold": {
+            "operator": "lte",
+            "value": 180
+          },
+          "severity": "critical",
+          "description": "The latest aggregate window must be recent."
+        },
+        {
+          "check_id": "curated.page_views_1m.row_count",
+          "kind": "volume",
+          "source": "postgres",
+          "query_ref": "curated.page_views_1m:count",
+          "unit": "rows",
+          "threshold": {
+            "operator": "gt",
+            "value": 0
+          },
+          "severity": "critical",
+          "description": "The curated table must contain rows."
+        },
+        {
+          "check_id": "curated.page_views_1m.quality",
+          "kind": "quality",
+          "source": "soda",
+          "query_ref": "soda:page_views_1m",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "eq",
+            "value": 1
+          },
+          "severity": "warning",
+          "description": "Soda quality checks must all pass."
+        },
+        {
+          "check_id": "curated.page_views_1m.schema",
+          "kind": "schema",
+          "source": "postgres",
+          "query_ref": "information_schema:curated.page_views_1m",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "eq",
+            "value": 1
+          },
+          "severity": "critical",
+          "description": "Required columns must remain present."
+        }
+      ]
+    },
+    {
+      "asset_id": "curated.campaign_stats_1m",
+      "display_name": "Curated campaign stats (1 minute)",
+      "asset_type": "table",
+      "layer": "curated",
+      "owner": "data-platform",
+      "description": "PostgreSQL one-minute campaign funnel aggregates written by Spark.",
+      "upstream": [
+        "spark.streaming"
+      ],
+      "downstream": [
+        "dbt.daily_marts"
+      ],
+      "checks": [
+        {
+          "check_id": "curated.campaign_stats_1m.freshness",
+          "kind": "freshness",
+          "source": "postgres",
+          "query_ref": "curated.campaign_stats_1m:max(window_start)",
+          "unit": "seconds",
+          "threshold": {
+            "operator": "lte",
+            "value": 180
+          },
+          "severity": "critical",
+          "description": "The latest campaign window must be recent."
+        },
+        {
+          "check_id": "curated.campaign_stats_1m.row_count",
+          "kind": "volume",
+          "source": "postgres",
+          "query_ref": "curated.campaign_stats_1m:count",
+          "unit": "rows",
+          "threshold": {
+            "operator": "gt",
+            "value": 0
+          },
+          "severity": "critical",
+          "description": "The campaign table must contain rows."
+        },
+        {
+          "check_id": "curated.campaign_stats_1m.quality",
+          "kind": "quality",
+          "source": "soda",
+          "query_ref": "soda:campaign_stats_1m",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "eq",
+            "value": 1
+          },
+          "severity": "warning",
+          "description": "Soda quality checks must all pass."
+        },
+        {
+          "check_id": "curated.campaign_stats_1m.schema",
+          "kind": "schema",
+          "source": "postgres",
+          "query_ref": "information_schema:curated.campaign_stats_1m",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "eq",
+            "value": 1
+          },
+          "severity": "critical",
+          "description": "Required columns must remain present."
+        }
+      ]
+    },
+    {
+      "asset_id": "olap.clicks",
+      "display_name": "Raw events in ClickHouse",
+      "asset_type": "table",
+      "layer": "olap",
+      "owner": "data-platform",
+      "description": "ClickHouse raw event table written by Spark.",
+      "upstream": [
+        "spark.streaming"
+      ],
+      "downstream": [
+        "api"
+      ],
+      "checks": [
+        {
+          "check_id": "olap.clicks.freshness",
+          "kind": "freshness",
+          "source": "clickhouse",
+          "query_ref": "olap.clicks:max(ts)",
+          "unit": "seconds",
+          "threshold": {
+            "operator": "lte",
+            "value": 180
+          },
+          "severity": "critical",
+          "description": "The newest raw event must be recent."
+        },
+        {
+          "check_id": "olap.clicks.row_count",
+          "kind": "volume",
+          "source": "clickhouse",
+          "query_ref": "olap.clicks:count",
+          "unit": "rows",
+          "threshold": {
+            "operator": "gt",
+            "value": 0
+          },
+          "severity": "critical",
+          "description": "The OLAP raw table must contain rows."
+        },
+        {
+          "check_id": "olap.clicks.schema",
+          "kind": "schema",
+          "source": "clickhouse",
+          "query_ref": "system.columns:olap.clicks",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "eq",
+            "value": 1
+          },
+          "severity": "critical",
+          "description": "Required ClickHouse columns must remain present."
+        }
+      ]
+    },
+    {
+      "asset_id": "olap.page_views_1m",
+      "display_name": "OLAP page views (1 minute)",
+      "asset_type": "table",
+      "layer": "olap",
+      "owner": "data-platform",
+      "description": "ClickHouse one-minute page-view aggregates written by Spark.",
+      "upstream": [
+        "spark.streaming"
+      ],
+      "downstream": [
+        "api"
+      ],
+      "checks": [
+        {
+          "check_id": "olap.page_views_1m.freshness",
+          "kind": "freshness",
+          "source": "clickhouse",
+          "query_ref": "olap.page_views_1m:max(window_start)",
+          "unit": "seconds",
+          "threshold": {
+            "operator": "lte",
+            "value": 180
+          },
+          "severity": "critical",
+          "description": "The newest OLAP aggregate window must be recent."
+        },
+        {
+          "check_id": "olap.page_views_1m.row_count",
+          "kind": "volume",
+          "source": "clickhouse",
+          "query_ref": "olap.page_views_1m:count",
+          "unit": "rows",
+          "threshold": {
+            "operator": "gt",
+            "value": 0
+          },
+          "severity": "critical",
+          "description": "The OLAP aggregate table must contain rows."
+        },
+        {
+          "check_id": "olap.page_views_1m.schema",
+          "kind": "schema",
+          "source": "clickhouse",
+          "query_ref": "system.columns:olap.page_views_1m",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "eq",
+            "value": 1
+          },
+          "severity": "critical",
+          "description": "Required ClickHouse columns must remain present."
+        }
+      ]
+    },
+    {
+      "asset_id": "dbt.daily_marts",
+      "display_name": "Daily dbt summary marts",
+      "asset_type": "table_group",
+      "layer": "mart",
+      "owner": "analytics",
+      "description": "Daily page and campaign summaries built by dbt.",
+      "upstream": [
+        "curated.page_views_1m",
+        "curated.campaign_stats_1m"
+      ],
+      "downstream": [],
+      "checks": [
+        {
+          "check_id": "dbt.daily_marts.quality",
+          "kind": "quality",
+          "source": "dbt",
+          "query_ref": "dbt:test:daily_page_summary,daily_campaign_summary",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "eq",
+            "value": 1
+          },
+          "severity": "warning",
+          "description": "All dbt schema tests must pass."
+        },
+        {
+          "check_id": "dbt.daily_marts.row_count",
+          "kind": "volume",
+          "source": "postgres",
+          "query_ref": "dbt.daily_marts:count",
+          "unit": "rows",
+          "threshold": {
+            "operator": "gt",
+            "value": 0
+          },
+          "severity": "warning",
+          "description": "The daily marts should not be empty."
+        }
+      ]
+    },
+    {
+      "asset_id": "api",
+      "display_name": "Clickstream read API",
+      "asset_type": "service",
+      "layer": "serving",
+      "owner": "data-platform",
+      "description": "FastAPI read service over curated PostgreSQL and ClickHouse data.",
+      "upstream": [
+        "curated.page_views_1m",
+        "olap.clicks",
+        "olap.page_views_1m"
+      ],
+      "downstream": [],
+      "checks": [
+        {
+          "check_id": "api.availability",
+          "kind": "availability",
+          "source": "api",
+          "query_ref": "/ready",
+          "unit": "boolean",
+          "threshold": {
+            "operator": "eq",
+            "value": true
+          },
+          "severity": "critical",
+          "description": "The API readiness endpoint must report all backends ready."
+        },
+        {
+          "check_id": "api.p95_latency",
+          "kind": "latency",
+          "source": "prometheus",
+          "query_ref": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m])))",
+          "unit": "seconds",
+          "threshold": {
+            "operator": "lte",
+            "value": 1
+          },
+          "severity": "warning",
+          "description": "The API p95 latency must remain within the alert threshold."
+        },
+        {
+          "check_id": "api.error_rate",
+          "kind": "error_rate",
+          "source": "prometheus",
+          "query_ref": "sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))",
+          "unit": "ratio",
+          "threshold": {
+            "operator": "lte",
+            "value": 0.01
+          },
+          "severity": "critical",
+          "description": "The API 5xx rate must remain below one percent."
+        }
+      ]
+    }
+  ]
+}

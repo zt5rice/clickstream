@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "snap-2026-12-01-example",
+  "generated_at": "2026-12-01T09:00:00Z",
+  "registry_version": "2026-12-01",
+  "checks": [
+    {
+      "asset_id": "producer",
+      "check_id": "producer.heartbeat_age",
+      "kind": "freshness",
+      "source": "logs",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-01T09:00:00Z",
+      "value": 1.2,
+      "threshold": {
+        "operator": "lte",
+        "value": 30
+      },
+      "unit": "seconds",
+      "evidence_ref": "E1"
+    },
+    {
+      "asset_id": "curated.page_views_1m",
+      "check_id": "curated.page_views_1m.freshness",
+      "kind": "freshness",
+      "source": "postgres",
+      "status": "UNKNOWN",
+      "observed_at": "2026-12-01T09:00:01Z",
+      "value": null,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "status_reason": "PostgreSQL query timed out.",
+      "evidence_ref": "E2"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.p95_latency",
+      "kind": "latency",
+      "source": "prometheus",
+      "status": "DEGRADED",
+      "observed_at": "2026-12-01T09:00:02Z",
+      "value": 1.4,
+      "threshold": {
+        "operator": "lte",
+        "value": 1
+      },
+      "unit": "seconds",
+      "status_reason": "API p95 latency exceeded the warning threshold.",
+      "evidence_ref": "E3"
+    }
+  ]
+}

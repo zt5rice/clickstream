@@ -1,5 +1,5 @@
 # clickstream - local development tooling
-.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run go-ops-test go-ops-build ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
+.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run ops-copilot-validate go-ops-test go-ops-build ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
 
 # Prefer the pinned tools inside .venv when present (after `make init`).
 RUFF ?= $(if $(wildcard .venv/bin/ruff),.venv/bin/ruff,ruff)
@@ -32,11 +32,11 @@ test-ci: ## Run the fast test set (excludes slow-marked tests) for CI
 	$(PYTEST) tests/ -m "not slow and not integration" -v
 
 lint:
-	$(RUFF) check producer spark_jobs etl api quality tests
+	$(RUFF) check producer spark_jobs etl api quality ops_copilot tests
 
 fmt:
-	$(RUFF) format producer spark_jobs etl api quality tests
-	$(RUFF) check --fix producer spark_jobs etl api quality tests
+	$(RUFF) format producer spark_jobs etl api quality ops_copilot tests
+	$(RUFF) check --fix producer spark_jobs etl api quality ops_copilot tests
 
 dbt-run: ## Run dbt models against the local curated Postgres
 	.venv/bin/dbt run --project-dir dbt --profiles-dir dbt
@@ -56,6 +56,11 @@ delta-demo: ## Run the local Delta Lake demo (needs spark-master/spark-worker up
 quality-run: ## Run Soda (Postgres) + native ClickHouse checks and write reports
 	.venv/bin/python quality/run_quality.py
 
+ops-copilot-validate: ## Validate asset registry and example health snapshot contracts
+	.venv/bin/python -m ops_copilot \
+		--registry ops_copilot/registry/asset_registry.json \
+		--snapshot ops_copilot/examples/health_snapshot.example.json
+
 GO_IMAGE ?= golang:1.24.3-alpine
 
 go-ops-test: ## Run go_ops unit tests in a pinned golang container
@@ -74,8 +79,9 @@ ai-assistant-up: ## Start the AI assistant service (mock LLM by default)
 	docker compose up -d ai-assistant
 
 check: ## Lint, format-check, and run the test suite
-	$(RUFF) format --check producer spark_jobs etl api quality tests
-	$(RUFF) check producer spark_jobs etl api quality tests
+	$(RUFF) format --check producer spark_jobs etl api quality ops_copilot tests
+	$(RUFF) check producer spark_jobs etl api quality ops_copilot tests
+	$(MAKE) ops-copilot-validate
 	$(PYTEST) tests/ -v
 
 kind-up:

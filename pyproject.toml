@@ -12,18 +12,21 @@ authors = [{ name = "zt5rice" }]
 keywords = ["kafka", "spark", "clickstream", "streaming", "data-engineering"]
 
 [tool.setuptools.packages.find]
-include = ["producer*", "spark_jobs*", "api*", "etl*", "tests*"]
+include = ["producer*", "spark_jobs*", "api*", "etl*", "ops_copilot*", "tests*"]
+
+[tool.setuptools.package-data]
+ops_copilot = ["registry/*.json", "examples/*.json", "schemas/*.json"]
 
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-src = ["producer", "spark_jobs", "api", "etl", "tests"]
+src = ["producer", "spark_jobs", "api", "etl", "ops_copilot", "tests"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "B", "SIM", "UP"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["producer", "spark_jobs", "api", "etl", "init", "tests"]
+known-first-party = ["producer", "spark_jobs", "api", "etl", "ops_copilot", "init", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
