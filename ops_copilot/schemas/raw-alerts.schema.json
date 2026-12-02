@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstream.local/schemas/raw-alerts.schema.json",
+  "title": "Clickstream raw alerts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "alerts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "alerts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/alert"
+      }
+    }
+  },
+  "$defs": {
+    "alert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "alert_id",
+        "name",
+        "asset_id",
+        "fingerprint",
+        "started_at",
+        "severity"
+      ],
+      "properties": {
+        "alert_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "asset_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fingerprint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "enum": [
+            "firing",
+            "resolved"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "info",
+            "warning",
+            "critical"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "primary_asset_hint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "correlation_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flapping": {
+          "type": "boolean"
+        },
+        "suppressed": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
