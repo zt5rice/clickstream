@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstream.local/schemas/incident-lifecycle.schema.json",
+  "title": "Clickstream incident lifecycle",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "scenario_id",
+    "investigation",
+    "approval",
+    "audit",
+    "replay",
+    "recovery",
+    "report_markdown",
+    "runbook_markdown",
+    "execution_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "investigation": {
+      "type": "object"
+    },
+    "approval": {
+      "type": "object"
+    },
+    "audit": {
+      "type": "array"
+    },
+    "replay": {
+      "type": "object"
+    },
+    "recovery": {
+      "type": "object"
+    },
+    "report_markdown": {
+      "type": "string"
+    },
+    "runbook_markdown": {
+      "type": "string"
+    },
+    "execution_status": {
+      "const": "not_executed"
+    }
+  }
+}
