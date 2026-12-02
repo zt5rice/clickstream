@@ -1,0 +1,163 @@
+{
+  "schema_version": "1.0",
+  "alerts": [
+    {
+      "alert_id": "A1",
+      "name": "PipelineFreshnessStale",
+      "asset_id": "spark.streaming",
+      "fingerprint": "spark-freshness",
+      "started_at": "2026-12-02T12:00:00Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "Spark output freshness exceeded 180 seconds.",
+      "evidence_refs": [
+        "E5"
+      ]
+    },
+    {
+      "alert_id": "A2",
+      "name": "CuratedPageViewsStale",
+      "asset_id": "curated.page_views_1m",
+      "fingerprint": "page-views-stale",
+      "started_at": "2026-12-02T12:00:20Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "Curated page-view data is stale.",
+      "evidence_refs": [
+        "E6"
+      ]
+    },
+    {
+      "alert_id": "A3",
+      "name": "CuratedCampaignStatsStale",
+      "asset_id": "curated.campaign_stats_1m",
+      "fingerprint": "campaign-stale",
+      "started_at": "2026-12-02T12:00:25Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "Curated campaign data is stale.",
+      "evidence_refs": [
+        "E10"
+      ]
+    },
+    {
+      "alert_id": "A4",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:00:35Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "API p95 latency exceeded one second.",
+      "evidence_refs": [
+        "E23"
+      ]
+    },
+    {
+      "alert_id": "A5",
+      "name": "APIErrorRateHigh",
+      "asset_id": "api",
+      "fingerprint": "api-errors",
+      "started_at": "2026-12-02T12:00:40Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "API 5xx rate exceeded one percent.",
+      "evidence_refs": [
+        "E24"
+      ]
+    },
+    {
+      "alert_id": "A6",
+      "name": "OLAPRawEventsStale",
+      "asset_id": "olap.clicks",
+      "fingerprint": "olap-clicks-stale",
+      "started_at": "2026-12-02T12:00:45Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "Raw ClickHouse events are stale.",
+      "evidence_refs": [
+        "E14"
+      ]
+    },
+    {
+      "alert_id": "A7",
+      "name": "OLAPPageViewsStale",
+      "asset_id": "olap.page_views_1m",
+      "fingerprint": "olap-page-views-stale",
+      "started_at": "2026-12-02T12:00:50Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "ClickHouse page-view aggregates are stale.",
+      "evidence_refs": [
+        "E17"
+      ]
+    },
+    {
+      "alert_id": "A8",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:00:55Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "Duplicate API p95 alert.",
+      "evidence_refs": [
+        "E23"
+      ]
+    },
+    {
+      "alert_id": "A9",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:01:00Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "Duplicate API p95 alert.",
+      "evidence_refs": [
+        "E23"
+      ]
+    },
+    {
+      "alert_id": "A10",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:01:05Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "Flapping API latency alert.",
+      "evidence_refs": [
+        "E23"
+      ],
+      "flapping": true
+    },
+    {
+      "alert_id": "A11",
+      "name": "APIErrorRateHigh",
+      "asset_id": "api",
+      "fingerprint": "api-errors",
+      "started_at": "2026-12-02T12:01:10Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "Suppressed duplicate API error alert.",
+      "evidence_refs": [
+        "E24"
+      ],
+      "suppressed": true
+    },
+    {
+      "alert_id": "A12",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T13:01:10Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "Separate API latency incident one hour later.",
+      "evidence_refs": [
+        "E23"
+      ]
+    }
+  ]
+}

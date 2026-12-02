@@ -58,3 +58,13 @@ Runtime artifacts are written under `ops_copilot/data/`, which remains ignored.
 The live collector reads API readiness, Prometheus, Kafka, PostgreSQL,
 ClickHouse, Soda results, and dbt results. Missing or stale artifacts become
 `UNKNOWN`; they never become healthy.
+
+## Incident correlation
+
+```bash
+make ops-copilot-correlate
+```
+
+This converts non-healthy asset records and raw alerts into deterministic
+signals, groups related signals by fingerprint, explicit key, time window, and
+asset lineage, and produces an incident bundle plus Markdown summary.
