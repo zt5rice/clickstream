@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstream.local/schemas/investigation.schema.json",
+  "title": "Clickstream deterministic investigation result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "mode",
+    "scenario_id",
+    "plan",
+    "evidence_summary",
+    "hypotheses",
+    "verifier",
+    "risk_gate",
+    "tool_execution",
+    "remediation_execution"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "mode": {
+      "const": "deterministic"
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "plan": {
+      "type": "object"
+    },
+    "evidence_summary": {
+      "type": "object"
+    },
+    "hypotheses": {
+      "type": "array"
+    },
+    "verifier": {
+      "type": "object"
+    },
+    "risk_gate": {
+      "type": "object"
+    },
+    "tool_execution": {
+      "type": "string"
+    },
+    "remediation_execution": {
+      "type": "string"
+    }
+  }
+}
