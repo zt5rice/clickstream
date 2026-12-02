@@ -1,5 +1,5 @@
 # clickstream - local development tooling
-.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run ops-copilot-validate go-ops-test go-ops-build ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
+.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run ops-copilot-validate ops-copilot-health go-ops-test go-ops-build ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
 
 # Prefer the pinned tools inside .venv when present (after `make init`).
 RUFF ?= $(if $(wildcard .venv/bin/ruff),.venv/bin/ruff,ruff)
@@ -61,6 +61,10 @@ ops-copilot-validate: ## Validate asset registry and example health snapshot con
 		--registry ops_copilot/registry/asset_registry.json \
 		--snapshot ops_copilot/examples/health_snapshot.example.json
 
+OPS_COPILOT_MODE ?= fixture
+ops-copilot-health: ## Collect the asset health snapshot and Markdown baseline
+	.venv/bin/python -m ops_copilot.collect --mode $(OPS_COPILOT_MODE)
+
 GO_IMAGE ?= golang:1.24.3-alpine
 
 go-ops-test: ## Run go_ops unit tests in a pinned golang container
@@ -82,6 +86,7 @@ check: ## Lint, format-check, and run the test suite
 	$(RUFF) format --check producer spark_jobs etl api quality ops_copilot tests
 	$(RUFF) check producer spark_jobs etl api quality ops_copilot tests
 	$(MAKE) ops-copilot-validate
+	$(MAKE) ops-copilot-health
 	$(PYTEST) tests/ -v
 
 kind-up:

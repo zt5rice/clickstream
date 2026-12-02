@@ -80,3 +80,25 @@ python -m ops_copilot \
 
 The future collector may add assets, checks, or snapshots in follow-up tickets.
 It should not redefine status semantics or lineage independently.
+
+## Collector and baseline
+
+`python -m ops_copilot.collect` produces a contract-valid JSON snapshot and a
+Markdown asset-health matrix:
+
+```bash
+make ops-copilot-health
+make ops-copilot-health OPS_COPILOT_MODE=live
+```
+
+The default `fixture` mode is deterministic and intended for tests/demos. The
+`live` mode reads the local API, Prometheus, Kafka, PostgreSQL, ClickHouse,
+Soda report, and dbt results. Unavailable or stale sources become `UNKNOWN`.
+
+Runtime artifacts are written under `ops_copilot/data/`, which is ignored. Only
+small static examples and schemas are committed.
+
+The Prometheus alert set now uses `PipelineFreshnessStale` as the pipeline SLI.
+The previous `KafkaConsumerLagHigh` rule was removed because Spark checkpoints
+offsets through `assign()` and does not expose a broker consumer-group lag for
+this pipeline.
