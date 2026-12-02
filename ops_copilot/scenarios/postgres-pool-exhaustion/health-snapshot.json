@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "snap-scenario-postgres-pool",
+  "generated_at": "2026-12-02T12:01:00Z",
+  "registry_version": "2026-12-01",
+  "checks": [
+    {
+      "asset_id": "api",
+      "check_id": "api.availability",
+      "kind": "availability",
+      "source": "api",
+      "status": "FAILED",
+      "observed_at": "2026-12-02T12:00:55Z",
+      "value": false,
+      "threshold": {
+        "operator": "eq",
+        "value": true
+      },
+      "unit": "boolean",
+      "status_reason": "API readiness reports degraded database connectivity.",
+      "evidence_ref": "E1"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.p95_latency",
+      "kind": "latency",
+      "source": "prometheus",
+      "status": "DEGRADED",
+      "observed_at": "2026-12-02T12:00:56Z",
+      "value": 1.8,
+      "threshold": {
+        "operator": "lte",
+        "value": 1
+      },
+      "unit": "seconds",
+      "status_reason": "API p95 latency exceeds the warning threshold.",
+      "evidence_ref": "E2"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.error_rate",
+      "kind": "error_rate",
+      "source": "prometheus",
+      "status": "FAILED",
+      "observed_at": "2026-12-02T12:00:57Z",
+      "value": 0.05,
+      "threshold": {
+        "operator": "lte",
+        "value": 0.01
+      },
+      "unit": "ratio",
+      "status_reason": "API 5xx rate exceeds one percent.",
+      "evidence_ref": "E3"
+    }
+  ]
+}

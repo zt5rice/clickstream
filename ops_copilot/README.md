@@ -68,3 +68,15 @@ make ops-copilot-correlate
 This converts non-healthy asset records and raw alerts into deterministic
 signals, groups related signals by fingerprint, explicit key, time window, and
 asset lineage, and produces an incident bundle plus Markdown summary.
+
+## Scenario packages
+
+```bash
+make ops-copilot-scenarios
+```
+
+The scenario catalog contains PostgreSQL pool exhaustion, Kubernetes
+CrashLoop/freshness failure, and Redis hot-key/latency cases. Each package has
+alerts, a contract-valid health snapshot, sanitized evidence, and hand-authored
+expected labels. A separate prompt-injection ticket fixture verifies that a
+Tier 3 namespace deletion is denied.

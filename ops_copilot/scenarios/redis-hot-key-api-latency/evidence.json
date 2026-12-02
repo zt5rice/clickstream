@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "redis-hot-key-api-latency",
+  "evidence": [
+    {
+      "evidence_ref": "REDIS-E1",
+      "key": "redis.latency_p95",
+      "source": "redis",
+      "summary": "Redis p95 command latency increased sharply.",
+      "value": 180,
+      "unit": "milliseconds",
+      "observed_at": "2026-12-02T12:20:30Z"
+    },
+    {
+      "evidence_ref": "REDIS-E2",
+      "key": "redis.hot_key_ops",
+      "source": "redis",
+      "summary": "One cache key accounts for most operations in the window.",
+      "value": 0.82,
+      "unit": "ratio",
+      "observed_at": "2026-12-02T12:20:31Z"
+    },
+    {
+      "evidence_ref": "REDIS-E3",
+      "key": "redis.cache_hit_rate",
+      "source": "redis",
+      "summary": "Cache hit rate fell during the traffic shift.",
+      "value": 0.41,
+      "unit": "ratio",
+      "observed_at": "2026-12-02T12:20:32Z"
+    },
+    {
+      "evidence_ref": "REDIS-E4",
+      "key": "api.p95_latency",
+      "source": "prometheus",
+      "summary": "API p95 latency reached 2.8 seconds.",
+      "value": 2.8,
+      "unit": "seconds",
+      "observed_at": "2026-12-02T12:20:33Z"
+    },
+    {
+      "evidence_ref": "REDIS-E5",
+      "key": "traffic.change",
+      "source": "logs",
+      "summary": "Traffic concentrated on one page and cache key after a load-pattern change.",
+      "value": "single-page spike",
+      "observed_at": "2026-12-02T12:20:34Z"
+    }
+  ]
+}

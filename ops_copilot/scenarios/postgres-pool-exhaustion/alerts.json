@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "postgres-pool-exhaustion",
+  "alerts": [
+    {
+      "alert_id": "PG-A1",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:00:00Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "API p95 latency exceeded one second.",
+      "primary_asset_hint": "api",
+      "evidence_refs": [
+        "E2"
+      ]
+    },
+    {
+      "alert_id": "PG-A2",
+      "name": "APIErrorRateHigh",
+      "asset_id": "api",
+      "fingerprint": "api-errors",
+      "started_at": "2026-12-02T12:00:20Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "API 5xx rate exceeded one percent.",
+      "primary_asset_hint": "api",
+      "evidence_refs": [
+        "E3"
+      ]
+    },
+    {
+      "alert_id": "PG-A3",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:00:30Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "Duplicate p95 alert from a second evaluation window.",
+      "primary_asset_hint": "api",
+      "evidence_refs": [
+        "E2"
+      ]
+    }
+  ]
+}

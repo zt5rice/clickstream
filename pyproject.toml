@@ -15,7 +15,12 @@ keywords = ["kafka", "spark", "clickstream", "streaming", "data-engineering"]
 include = ["producer*", "spark_jobs*", "api*", "etl*", "ops_copilot*", "tests*"]
 
 [tool.setuptools.package-data]
-ops_copilot = ["registry/*.json", "examples/*.json", "schemas/*.json"]
+ops_copilot = [
+    "registry/*.json",
+    "examples/*.json",
+    "schemas/*.json",
+    "scenarios/**/*.json",
+]
 
 [tool.ruff]
 line-length = 100

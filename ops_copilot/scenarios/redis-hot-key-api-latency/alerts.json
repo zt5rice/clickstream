@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "redis-hot-key-api-latency",
+  "alerts": [
+    {
+      "alert_id": "REDIS-A1",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:20:00Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "API p95 latency exceeded one second.",
+      "primary_asset_hint": "api",
+      "evidence_refs": [
+        "REDIS-E4"
+      ]
+    },
+    {
+      "alert_id": "REDIS-A2",
+      "name": "APIErrorRateHigh",
+      "asset_id": "api",
+      "fingerprint": "api-errors",
+      "started_at": "2026-12-02T12:20:15Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "API errors rose during cache latency.",
+      "primary_asset_hint": "api",
+      "evidence_refs": [
+        "REDIS-E4"
+      ]
+    },
+    {
+      "alert_id": "REDIS-A3",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:20:25Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "Duplicate p95 alert from the next evaluation window.",
+      "primary_asset_hint": "api",
+      "evidence_refs": [
+        "REDIS-E4"
+      ]
+    }
+  ]
+}

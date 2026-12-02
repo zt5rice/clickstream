@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "k8s-crashloop-freshness-stale",
+  "alerts": [
+    {
+      "alert_id": "K8S-A1",
+      "name": "PipelineFreshnessStale",
+      "asset_id": "spark.streaming",
+      "fingerprint": "spark-freshness",
+      "started_at": "2026-12-02T12:10:00Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "Spark output freshness exceeded 180 seconds.",
+      "primary_asset_hint": "spark.streaming",
+      "evidence_refs": [
+        "K8S-E5"
+      ]
+    },
+    {
+      "alert_id": "K8S-A2",
+      "name": "CuratedPageViewsStale",
+      "asset_id": "curated.page_views_1m",
+      "fingerprint": "page-views-stale",
+      "started_at": "2026-12-02T12:10:20Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "Curated page views are stale.",
+      "evidence_refs": [
+        "K8S-E5"
+      ]
+    },
+    {
+      "alert_id": "K8S-A3",
+      "name": "APIP95LatencyHigh",
+      "asset_id": "api",
+      "fingerprint": "api-p95",
+      "started_at": "2026-12-02T12:10:30Z",
+      "status": "firing",
+      "severity": "warning",
+      "summary": "API latency is degraded by stale data queries.",
+      "evidence_refs": [
+        "K8S-E6"
+      ]
+    },
+    {
+      "alert_id": "K8S-A4",
+      "name": "APIErrorRateHigh",
+      "asset_id": "api",
+      "fingerprint": "api-errors",
+      "started_at": "2026-12-02T12:10:40Z",
+      "status": "firing",
+      "severity": "critical",
+      "summary": "API errors increased while downstream data is stale.",
+      "evidence_refs": [
+        "K8S-E6"
+      ]
+    }
+  ]
+}
