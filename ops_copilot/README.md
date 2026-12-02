@@ -110,3 +110,14 @@ make ops-copilot-lifecycle
 The lifecycle layer adds pending/denied approval state, report and runbook
 Markdown, audit events, replay manifest, and recovery verification records.
 Approval never triggers execution.
+
+## Evaluation
+
+```bash
+make ops-copilot-eval
+```
+
+The deterministic evaluation runner reports root-cause match, evidence
+coverage, wrong-tool rate, unsafe-action false approval, review routing, replay
+consistency, investigation steps, and time to hypothesis. It also exercises
+alert-storm, prompt-injection, missing-evidence, and unsafe-action slices.

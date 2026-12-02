@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstream.local/schemas/evaluation.schema.json",
+  "title": "Clickstream incident copilot evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "environment",
+    "cases",
+    "failure_slices",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "environment": {
+      "const": "local_fixture"
+    },
+    "cases": {
+      "type": "array"
+    },
+    "failure_slices": {
+      "type": "object"
+    },
+    "summary": {
+      "type": "object"
+    }
+  }
+}
