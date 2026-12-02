@@ -100,3 +100,13 @@ make ops-copilot-investigate
 This runs the model-free investigation path, verifies evidence coverage and
 hypothesis references, and applies Tier 1 allow / Tier 2 ask / Tier 3 deny
 policy. It never executes an action.
+
+## Lifecycle artifacts
+
+```bash
+make ops-copilot-lifecycle
+```
+
+The lifecycle layer adds pending/denied approval state, report and runbook
+Markdown, audit events, replay manifest, and recovery verification records.
+Approval never triggers execution.
