@@ -90,3 +90,13 @@ make ops-copilot-evidence
 The evidence layer exposes only named Prometheus/PostgreSQL/ClickHouse queries,
 allowlisted Kubernetes reads, bounded service log tails, and Redis ping/stats.
 No arbitrary SQL, shell, exec, write, or remediation call is available.
+
+## Deterministic investigation
+
+```bash
+make ops-copilot-investigate
+```
+
+This runs the model-free investigation path, verifies evidence coverage and
+hypothesis references, and applies Tier 1 allow / Tier 2 ask / Tier 3 deny
+policy. It never executes an action.

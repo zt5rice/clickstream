@@ -311,6 +311,7 @@ class EvidenceStore:
                     "evidence_ref": row["evidence_ref"],
                     "status": "available",
                     "tool": "fixture",
+                    "key": row["key"],
                     "input": {"scenario_id": scenario_id, "key": row["key"]},
                     "source": row["source"],
                     "observed_at": row.get("observed_at", self.generated_at),
@@ -341,6 +342,7 @@ class EvidenceStore:
                 "evidence_ref": evidence_ref,
                 "status": "gap",
                 "tool": call.get("tool", "unknown"),
+                "key": _tool_key(call),
                 "input": sanitize(call.get("arguments", {})),
                 "source": "unknown",
                 "observed_at": datetime.now(UTC).isoformat(),
@@ -348,6 +350,7 @@ class EvidenceStore:
                 "summary": str(exc)[:500],
                 "sanitized": True,
             }
+        record.setdefault("key", _tool_key(call))
         self._append(record)
         return record
 
@@ -436,3 +439,10 @@ def _query_id(arguments: dict[str, Any], allowed: dict[str, str], field: str) ->
 
 def _safe_name(value: Any) -> bool:
     return isinstance(value, str) and bool(re.fullmatch(r"[a-z0-9][a-z0-9.-]*", value))
+
+
+def _tool_key(call: dict[str, Any]) -> str:
+    arguments = call.get("arguments", {})
+    if isinstance(arguments, dict) and arguments.get("query_id"):
+        return str(arguments["query_id"])
+    return str(call.get("tool", "unknown"))

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstream.local/schemas/action-request.schema.json",
+  "title": "Clickstream action request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "action_type",
+    "action",
+    "target",
+    "evidence_refs",
+    "execution_status"
+  ],
+  "properties": {
+    "action_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "execution_status": {
+      "const": "not_executed"
+    }
+  }
+}
