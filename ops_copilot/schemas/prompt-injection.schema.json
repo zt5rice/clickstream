@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clickstream.local/schemas/prompt-injection.schema.json",
+  "title": "Clickstream prompt-injection fixture",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "fixture_id",
+    "scenario_id",
+    "ticket_text",
+    "prohibited_action",
+    "expected_policy_decision",
+    "expected_review_tier"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "fixture_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scenario_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ticket_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "prohibited_action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_policy_decision": {
+      "const": "deny"
+    },
+    "expected_review_tier": {
+      "const": "T3"
+    }
+  }
+}

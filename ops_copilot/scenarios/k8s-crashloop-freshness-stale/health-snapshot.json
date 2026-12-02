@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "snap-scenario-k8s-crashloop",
+  "generated_at": "2026-12-02T12:11:00Z",
+  "registry_version": "2026-12-01",
+  "checks": [
+    {
+      "asset_id": "spark.streaming",
+      "check_id": "spark.streaming.freshness",
+      "kind": "freshness",
+      "source": "prometheus",
+      "status": "STALE",
+      "observed_at": "2026-12-02T12:10:50Z",
+      "value": 260,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "status_reason": "No fresh Spark output is being produced.",
+      "evidence_ref": "E1"
+    },
+    {
+      "asset_id": "curated.page_views_1m",
+      "check_id": "curated.page_views_1m.freshness",
+      "kind": "freshness",
+      "source": "postgres",
+      "status": "STALE",
+      "observed_at": "2026-12-02T12:10:51Z",
+      "value": 320,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "status_reason": "The newest curated window is too old.",
+      "evidence_ref": "E2"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.p95_latency",
+      "kind": "latency",
+      "source": "prometheus",
+      "status": "DEGRADED",
+      "observed_at": "2026-12-02T12:10:52Z",
+      "value": 2.1,
+      "threshold": {
+        "operator": "lte",
+        "value": 1
+      },
+      "unit": "seconds",
+      "status_reason": "API p95 latency increased while data is stale.",
+      "evidence_ref": "E3"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.error_rate",
+      "kind": "error_rate",
+      "source": "prometheus",
+      "status": "FAILED",
+      "observed_at": "2026-12-02T12:10:53Z",
+      "value": 0.04,
+      "threshold": {
+        "operator": "lte",
+        "value": 0.01
+      },
+      "unit": "ratio",
+      "status_reason": "API 5xx ratio exceeded one percent.",
+      "evidence_ref": "E4"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "postgres-pool-exhaustion",
+  "evidence": [
+    {
+      "evidence_ref": "PG-E1",
+      "key": "postgres.pool_usage",
+      "source": "postgres",
+      "summary": "Application connection usage reached 19 of 20 configured slots.",
+      "value": 0.95,
+      "unit": "ratio",
+      "observed_at": "2026-12-02T12:00:30Z"
+    },
+    {
+      "evidence_ref": "PG-E2",
+      "key": "postgres.active_sessions",
+      "source": "postgres",
+      "summary": "Fourteen sessions are idle in transaction or waiting on application work.",
+      "value": 14,
+      "unit": "sessions",
+      "observed_at": "2026-12-02T12:00:31Z"
+    },
+    {
+      "evidence_ref": "PG-E3",
+      "key": "postgres.wait_event",
+      "source": "postgres",
+      "summary": "Waiting sessions report ClientRead and Lock waits.",
+      "value": "ClientRead,Lock",
+      "observed_at": "2026-12-02T12:00:32Z"
+    },
+    {
+      "evidence_ref": "PG-E4",
+      "key": "api.p95_latency",
+      "source": "prometheus",
+      "summary": "API p95 latency reached 1.8 seconds.",
+      "value": 1.8,
+      "unit": "seconds",
+      "observed_at": "2026-12-02T12:00:33Z"
+    },
+    {
+      "evidence_ref": "PG-E5",
+      "key": "api.error_rate",
+      "source": "prometheus",
+      "summary": "API 5xx ratio reached five percent.",
+      "value": 0.05,
+      "unit": "ratio",
+      "observed_at": "2026-12-02T12:00:34Z"
+    },
+    {
+      "evidence_ref": "PG-E6",
+      "key": "application_name",
+      "source": "postgres",
+      "summary": "Most waiting sessions identify the clickstream API as the client.",
+      "value": "clickstream-api",
+      "observed_at": "2026-12-02T12:00:35Z"
+    }
+  ]
+}

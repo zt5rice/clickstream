@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "k8s-crashloop-freshness-stale",
+  "title": "Kubernetes CrashLoop causes stale pipeline output",
+  "description": "A bad Spark workload deployment repeatedly restarts and stops downstream freshness.",
+  "mode": "live_optional",
+  "started_at": "2026-12-02T12:10:00Z",
+  "expected_incident_count": 1
+}

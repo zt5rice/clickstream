@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "k8s-crashloop-freshness-stale",
+  "evidence": [
+    {
+      "evidence_ref": "K8S-E1",
+      "key": "kubernetes.pod_phase",
+      "source": "kubernetes",
+      "summary": "Spark workload pod is in CrashLoopBackOff.",
+      "value": "CrashLoopBackOff",
+      "observed_at": "2026-12-02T12:10:30Z"
+    },
+    {
+      "evidence_ref": "K8S-E2",
+      "key": "kubernetes.restart_count",
+      "source": "kubernetes",
+      "summary": "The Spark workload container restarted repeatedly.",
+      "value": 5,
+      "unit": "count",
+      "observed_at": "2026-12-02T12:10:31Z"
+    },
+    {
+      "evidence_ref": "K8S-E3",
+      "key": "kubernetes.recent_events",
+      "source": "kubernetes",
+      "summary": "Events show failed container startup after a bad configuration revision.",
+      "value": "BackOff,Unhealthy",
+      "observed_at": "2026-12-02T12:10:32Z"
+    },
+    {
+      "evidence_ref": "K8S-E4",
+      "key": "kubernetes.deployment_revision",
+      "source": "kubernetes",
+      "summary": "The deployment revision changed shortly before the incident.",
+      "value": "revision-7",
+      "observed_at": "2026-12-02T12:10:33Z"
+    },
+    {
+      "evidence_ref": "K8S-E5",
+      "key": "pipeline.freshness",
+      "source": "prometheus",
+      "summary": "Pipeline freshness exceeded 180 seconds.",
+      "value": 260,
+      "unit": "seconds",
+      "observed_at": "2026-12-02T12:10:34Z"
+    },
+    {
+      "evidence_ref": "K8S-E6",
+      "key": "api.p95_latency",
+      "source": "prometheus",
+      "summary": "API p95 latency reached 2.1 seconds.",
+      "value": 2.1,
+      "unit": "seconds",
+      "observed_at": "2026-12-02T12:10:35Z"
+    }
+  ]
+}

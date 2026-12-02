@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "scenario_id": "redis-hot-key-api-latency",
+  "title": "Redis hot key increases API latency",
+  "description": "A concentrated cache key raises Redis latency and propagates to the read API.",
+  "mode": "fixture",
+  "started_at": "2026-12-02T12:20:00Z",
+  "expected_incident_count": 1
+}
