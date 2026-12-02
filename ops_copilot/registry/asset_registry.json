@@ -118,17 +118,17 @@
       ],
       "checks": [
         {
-          "check_id": "spark.streaming.availability",
-          "kind": "availability",
-          "source": "kubernetes",
-          "query_ref": "deployment/clickstream-spark-submit",
-          "unit": "boolean",
+          "check_id": "spark.streaming.freshness",
+          "kind": "freshness",
+          "source": "prometheus",
+          "query_ref": "pipeline_freshness_seconds",
+          "unit": "seconds",
           "threshold": {
-            "operator": "eq",
-            "value": true
+            "operator": "lte",
+            "value": 180
           },
           "severity": "critical",
-          "description": "The Spark streaming workload must be running and ready."
+          "description": "Spark output must keep the curated pipeline fresh."
         }
       ]
     },
@@ -464,7 +464,7 @@
           "check_id": "api.error_rate",
           "kind": "error_rate",
           "source": "prometheus",
-          "query_ref": "sum(rate(http_requests_total{status=~\"5..\"}[5m])) / sum(rate(http_requests_total[5m]))",
+          "query_ref": "(sum(rate(http_requests_total{status=~\"5..\"}[5m])) or vector(0)) / (sum(rate(http_requests_total[5m])) or vector(1))",
           "unit": "ratio",
           "threshold": {
             "operator": "lte",

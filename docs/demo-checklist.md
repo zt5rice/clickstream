@@ -95,7 +95,7 @@ collector refreshes every 15s + Prometheus scrapes every 15s).
 
 ![Prometheus Alerts - all inactive when healthy](images/prometheus-alerts.png)
 
-*Alerts page at http://localhost:9090/alerts: `KafkaConsumerLagHigh`,
+*Alerts page at http://localhost:9090/alerts: `PipelineFreshnessStale`,
 `APIP95LatencyHigh` and `ClickstreamDLQNonEmpty` are all **inactive** on a
 healthy run (shown above).*
 

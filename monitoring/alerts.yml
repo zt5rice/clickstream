@@ -2,14 +2,14 @@
 groups:
   - name: clickstream
     rules:
-      - alert: KafkaConsumerLagHigh
-        expr: kafka_consumer_lag > 5000
-        for: 5m
+      - alert: PipelineFreshnessStale
+        expr: pipeline_freshness_seconds > 180
+        for: 2m
         labels:
-          severity: warning
+          severity: critical
         annotations:
-          summary: "Kafka consumer lag above 5000"
-          description: "Consumer group is falling behind: {{ $value }} messages lagging."
+          summary: "Clickstream pipeline freshness above 180s"
+          description: "The newest curated window is {{ $value }} seconds behind."
 
       - alert: APIP95LatencyHigh
         expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket[5m]))) > 1

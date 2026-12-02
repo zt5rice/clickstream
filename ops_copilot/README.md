@@ -3,9 +3,10 @@
 This package owns the typed contracts for the clickstream data and pipeline
 operational plane.
 
-**Current scope:** M6-01. It defines the asset registry, reciprocal lineage,
-health snapshot shape, status semantics, and a standard-library validator. It
-does not collect live telemetry yet.
+**Current scope:** M6-01 and M6-02. It defines the asset registry, reciprocal
+lineage, health snapshot shape, status semantics, and a standard-library
+validator. It can also collect a deterministic fixture snapshot or read live
+clickstream telemetry.
 
 ## Files
 
@@ -38,3 +39,22 @@ The validator requires:
 
 `query_ref` is an opaque collector reference. It is not executed by this
 contract package.
+
+## Collection
+
+Generate an offline all-healthy baseline:
+
+```bash
+make ops-copilot-health
+```
+
+Collect from the running local stack:
+
+```bash
+make ops-copilot-health OPS_COPILOT_MODE=live
+```
+
+Runtime artifacts are written under `ops_copilot/data/`, which remains ignored.
+The live collector reads API readiness, Prometheus, Kafka, PostgreSQL,
+ClickHouse, Soda results, and dbt results. Missing or stale artifacts become
+`UNKNOWN`; they never become healthy.
