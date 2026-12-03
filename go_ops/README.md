@@ -29,5 +29,16 @@ go_ops asset-health --snapshot ops_copilot/data/health-snapshot.json --format js
 approval is denied. `asset-health` returns exit code 1 unless all assets are
 healthy. Neither command executes remediation or arbitrary shell commands.
 
+Concurrent read-only preflight:
+
+```bash
+make go-ops-probe
+go_ops probe --format json
+```
+
+The probe checks API readiness, Prometheus health, Alertmanager health, and
+kafka-exporter metrics concurrently. Each request has an independent timeout;
+one failed probe does not block the others.
+
 Exit code is `1` when the API is unhealthy, unreachable, or the pipeline is
 stale beyond 180 seconds.

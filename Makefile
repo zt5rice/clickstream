@@ -1,5 +1,5 @@
 # clickstream - local development tooling
-.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run ops-copilot-validate ops-copilot-health ops-copilot-correlate ops-copilot-scenarios ops-copilot-evidence ops-copilot-investigate ops-copilot-lifecycle ops-copilot-eval go-ops-test go-ops-build ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
+.PHONY: init up down demo ps logs test test-ci lint fmt dbt-run dbt-test delta-demo quality-run ops-copilot-validate ops-copilot-health ops-copilot-correlate ops-copilot-scenarios ops-copilot-evidence ops-copilot-investigate ops-copilot-lifecycle ops-copilot-eval go-ops-test go-ops-build go-ops-probe ansible-check ansible-provision ai-assistant-up kind-up kind-down kind-load kind-apply kind-logs kind-topics kind-spark-check helm-lint helm-template helm-up helm-install-cert-manager eks-init eks-validate eks-plan eks-plan-destroy eks-apply eks-destroy eks-destroy-all load-test chaos-drill-api chaos-drill-kafka check
 
 # Prefer the pinned tools inside .venv when present (after `make init`).
 RUFF ?= $(if $(wildcard .venv/bin/ruff),.venv/bin/ruff,ruff)
@@ -91,6 +91,15 @@ go-ops-test: ## Run go_ops unit tests in a pinned golang container
 
 go-ops-build: ## Build the go_ops CLI into go_ops/bin/
 	docker run --rm -v "$(PWD)/go_ops:/app" -w /app $(GO_IMAGE) go build -o /app/bin/go_ops .
+
+go-ops-probe: ## Run concurrent read-only service health probes
+	docker run --rm --add-host host.docker.internal:host-gateway \
+		-v "$(PWD)/go_ops:/app" -w /app $(GO_IMAGE) \
+		go run . probe \
+		--api-url http://host.docker.internal:8000 \
+		--prometheus-url http://host.docker.internal:9090 \
+		--alertmanager-url http://host.docker.internal:9093 \
+		--kafka-exporter-url http://host.docker.internal:9308
 
 ansible-check: ## Run the local-demo Ansible playbook in --check mode
 	.venv/bin/ansible-playbook -i ansible/inventory.yml ansible/playbooks/provision-local-demo.yml --check
