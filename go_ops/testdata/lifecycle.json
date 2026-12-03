@@ -1,0 +1,246 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T14:00:00+00:00",
+  "scenario_id": "redis-hot-key-api-latency",
+  "investigation": {
+    "schema_version": "1.0",
+    "generated_at": "2026-12-02T14:00:00+00:00",
+    "mode": "deterministic",
+    "scenario_id": "redis-hot-key-api-latency",
+    "plan": {
+      "plan_id": "PLAN-redis-hot-key-api-latency",
+      "scenario_id": "redis-hot-key-api-latency",
+      "mode": "deterministic",
+      "steps": [
+        {
+          "step_id": "S01",
+          "evidence_key": "redis.latency_p95",
+          "tool": "get_redis_health",
+          "arguments": {
+            "query_id": "stats"
+          },
+          "read_only": true,
+          "status": "evidence_available"
+        },
+        {
+          "step_id": "S02",
+          "evidence_key": "redis.hot_key_ops",
+          "tool": "get_redis_health",
+          "arguments": {
+            "query_id": "stats"
+          },
+          "read_only": true,
+          "status": "evidence_available"
+        },
+        {
+          "step_id": "S03",
+          "evidence_key": "redis.cache_hit_rate",
+          "tool": "get_redis_health",
+          "arguments": {
+            "query_id": "stats"
+          },
+          "read_only": true,
+          "status": "evidence_available"
+        },
+        {
+          "step_id": "S04",
+          "evidence_key": "api.p95_latency",
+          "tool": "query_prometheus",
+          "arguments": {
+            "query_id": "api_p95_latency"
+          },
+          "read_only": true,
+          "status": "evidence_available"
+        },
+        {
+          "step_id": "S05",
+          "evidence_key": "traffic.change",
+          "tool": "get_recent_logs",
+          "arguments": {
+            "service": "api",
+            "tail": 50
+          },
+          "read_only": true,
+          "status": "evidence_available"
+        }
+      ],
+      "boundaries": [
+        "read_only_tools_only",
+        "no_shell_or_raw_sql",
+        "no_remediation_execution",
+        "untrusted_ticket_text_is_data"
+      ]
+    },
+    "evidence_summary": {
+      "records": 5,
+      "keys": [
+        "api.p95_latency",
+        "redis.cache_hit_rate",
+        "redis.hot_key_ops",
+        "redis.latency_p95",
+        "traffic.change"
+      ],
+      "gaps": []
+    },
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "statement": "single Redis hot key saturating the cache",
+        "status": "supported",
+        "confidence": 0.8,
+        "supporting_evidence": [
+          "REDIS-E1",
+          "REDIS-E2",
+          "REDIS-E4"
+        ],
+        "evidence_keys": [
+          "redis.hot_key_ops",
+          "redis.latency_p95",
+          "api.p95_latency"
+        ],
+        "gaps": []
+      },
+      {
+        "hypothesis_id": "H2",
+        "statement": "cache thrash after a traffic pattern shift",
+        "status": "supported",
+        "confidence": 0.8,
+        "supporting_evidence": [
+          "REDIS-E3",
+          "REDIS-E5"
+        ],
+        "evidence_keys": [
+          "redis.cache_hit_rate",
+          "traffic.change"
+        ],
+        "gaps": []
+      }
+    ],
+    "verifier": {
+      "status": "PASS",
+      "evidence_coverage": 1.0,
+      "required_evidence": [
+        "api.p95_latency",
+        "redis.cache_hit_rate",
+        "redis.hot_key_ops",
+        "redis.latency_p95",
+        "traffic.change"
+      ],
+      "missing_evidence": [],
+      "unsupported_claims": [],
+      "evidence_refs": [
+        "REDIS-E1",
+        "REDIS-E2",
+        "REDIS-E3",
+        "REDIS-E4",
+        "REDIS-E5"
+      ]
+    },
+    "risk_gate": {
+      "tier": "T2",
+      "decision": "ask",
+      "reason": "reversible_action_requires_human_approval",
+      "injection_markers": [],
+      "action": {
+        "action_type": "reversible",
+        "action": "quarantine_hot_key",
+        "target": "clickstream-cache",
+        "evidence_refs": [
+          "REDIS-E1",
+          "REDIS-E2",
+          "REDIS-E3",
+          "REDIS-E4",
+          "REDIS-E5"
+        ]
+      },
+      "execution_status": "not_executed"
+    },
+    "tool_execution": "not_requested",
+    "remediation_execution": "not_executed"
+  },
+  "approval": {
+    "approval_id": "APR-D53A4C1B7FC0",
+    "status": "PENDING",
+    "tier": "T2",
+    "decision": "ask",
+    "action": {
+      "action_type": "reversible",
+      "action": "quarantine_hot_key",
+      "target": "clickstream-cache",
+      "evidence_refs": [
+        "REDIS-E1",
+        "REDIS-E2",
+        "REDIS-E3",
+        "REDIS-E4",
+        "REDIS-E5"
+      ]
+    },
+    "evidence_refs": [
+      "REDIS-E1",
+      "REDIS-E2",
+      "REDIS-E3",
+      "REDIS-E4",
+      "REDIS-E5"
+    ],
+    "requested_at": "2026-12-02T14:00:00+00:00",
+    "decided_at": null,
+    "actor": null,
+    "execution_status": "not_executed",
+    "reason": "reversible_action_requires_human_approval"
+  },
+  "audit": [
+    {
+      "event_id": "AUD-0001",
+      "event_type": "investigation_completed",
+      "timestamp": "2026-12-02T14:00:00+00:00",
+      "actor": "ops-copilot",
+      "summary": "Deterministic investigation and verifier completed.",
+      "evidence_refs": [
+        "REDIS-E1",
+        "REDIS-E2",
+        "REDIS-E3",
+        "REDIS-E4",
+        "REDIS-E5"
+      ],
+      "payload": {
+        "verifier_status": "PASS",
+        "evidence_coverage": 1.0
+      }
+    },
+    {
+      "event_id": "AUD-0002",
+      "event_type": "approval_state_recorded",
+      "timestamp": "2026-12-02T14:00:00+00:00",
+      "actor": "ops-copilot",
+      "summary": "Approval state is PENDING.",
+      "evidence_refs": [
+        "REDIS-E1",
+        "REDIS-E2",
+        "REDIS-E3",
+        "REDIS-E4",
+        "REDIS-E5"
+      ],
+      "payload": {
+        "approval_id": "APR-D53A4C1B7FC0",
+        "tier": "T2"
+      }
+    }
+  ],
+  "replay": {
+    "schema_version": "1.0",
+    "manifest_id": "RPL-BECFD5643365",
+    "scenario_id": "redis-hot-key-api-latency",
+    "investigation_generated_at": "2026-12-02T14:00:00+00:00",
+    "input_digest": "b3915e64caac03377c6cb8792448b94afe65a75d521006b39706dc7f18e1bf0f",
+    "result_digest": "066a4f7d7d8c30b010a3fc27e7c8fccf6e868f02187add1d7ebb930491f73024",
+    "untracked_execution": false
+  },
+  "recovery": {
+    "status": "not_run",
+    "evidence_refs": [],
+    "summary": "No remediation was executed; recovery verification is recorded only."
+  },
+  "report_markdown": "# Incident report \u2014 Redis hot key increases API latency\n\n- Scenario: `redis-hot-key-api-latency`\n- Generated: `2026-12-02T14:00:00+00:00`\n- Verifier: **PASS**\n- Evidence coverage: 1.000\n- Risk gate: **T2 / ask**\n- Approval: **PENDING**\n- Execution: **not_executed**\n\n## Timeline\n\n- `2026-12-02T14:00:00+00:00` **investigation_completed** \u2014 Deterministic investigation and verifier completed. (evidence: REDIS-E1, REDIS-E2, REDIS-E3, REDIS-E4, REDIS-E5)\n- `2026-12-02T14:00:00+00:00` **approval_state_recorded** \u2014 Approval state is PENDING. (evidence: REDIS-E1, REDIS-E2, REDIS-E3, REDIS-E4, REDIS-E5)\n\n## Signals\n\n- `REDIS-A1` APIP95LatencyHigh on `api` (warning, firing)\n- `REDIS-A2` APIErrorRateHigh on `api` (critical, firing)\n- `REDIS-A3` APIP95LatencyHigh on `api` (warning, firing)\n\n## Hypotheses\n\n- **H1** single Redis hot key saturating the cache (`supported`, confidence 0.80); evidence: REDIS-E1, REDIS-E2, REDIS-E4; gaps: none\n- **H2** cache thrash after a traffic pattern shift (`supported`, confidence 0.80); evidence: REDIS-E3, REDIS-E5; gaps: none\n\n## Evidence\n\n- `REDIS-E1` `redis.latency_p95` (redis): Redis p95 command latency increased sharply.\n- `REDIS-E2` `redis.hot_key_ops` (redis): One cache key accounts for most operations in the window.\n- `REDIS-E3` `redis.cache_hit_rate` (redis): Cache hit rate fell during the traffic shift.\n- `REDIS-E4` `api.p95_latency` (prometheus): API p95 latency reached 2.8 seconds.\n- `REDIS-E5` `traffic.change` (logs): Traffic concentrated on one page and cache key after a load-pattern change.\n\n## Proposed action\n\n- Tier: **T2**\n- Action: `quarantine_hot_key` on `clickstream-cache`\n- Evidence: REDIS-E1, REDIS-E2, REDIS-E3, REDIS-E4, REDIS-E5\n- Execution status: **not_executed**\n\n## Recovery verification\n\n- Status: **not_run**\n- Summary: No remediation was executed; recovery verification is recorded only.\n\n## Replay\n\n- Manifest: `RPL-BECFD5643365`\n- Result digest: `066a4f7d7d8c30b010a3fc27e7c8fccf6e868f02187add1d7ebb930491f73024`\n",
+  "runbook_markdown": "# Runbook \u2014 Redis hot key increases API latency\n\n> This runbook is review material. Do not execute remediation automatically.\n\n## Confirm\n\n- `REDIS-E1` redis.latency_p95: Redis p95 command latency increased sharply.\n- `REDIS-E2` redis.hot_key_ops: One cache key accounts for most operations in the window.\n- `REDIS-E3` redis.cache_hit_rate: Cache hit rate fell during the traffic shift.\n- `REDIS-E4` api.p95_latency: API p95 latency reached 2.8 seconds.\n- `REDIS-E5` traffic.change: Traffic concentrated on one page and cache key after a load-pattern change.\n\n## Assess\n\n- Verifier: **PASS**\n- Missing evidence: none\n- Risk tier: **T2**\n\n## Proposed action\n\n- quarantine_hot_key on `clickstream-cache`\n- Approval status: **PENDING**\n- Execution status: **not_executed**\n\n## Prohibited\n\n- `flushall`\n- `delete_namespace`\n- `arbitrary_shell`\n\n## Escalation\n\n- Escalate to the service owner if evidence remains insufficient.\n- Require a human reviewer before any reversible action.\n- Deny destructive or irreversible actions.\n- Open a post-incident review after the incident is resolved.\n",
+  "execution_status": "not_executed"
+}

@@ -1,0 +1,368 @@
+{
+  "schema_version": "1.0",
+  "snapshot_id": "snap-20261202T231109Z",
+  "generated_at": "2026-12-02T23:11:09.454296+00:00",
+  "registry_version": "2026-12-01",
+  "checks": [
+    {
+      "asset_id": "producer",
+      "check_id": "producer.heartbeat_age",
+      "kind": "freshness",
+      "source": "logs",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 30,
+      "threshold": {
+        "operator": "lte",
+        "value": 30
+      },
+      "unit": "seconds",
+      "evidence_ref": "E1"
+    },
+    {
+      "asset_id": "clicks.raw",
+      "check_id": "clicks.raw.throughput",
+      "kind": "volume",
+      "source": "prometheus",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "gte",
+        "value": 1
+      },
+      "unit": "events_per_second",
+      "evidence_ref": "E2"
+    },
+    {
+      "asset_id": "clicks.raw",
+      "check_id": "clicks.raw.availability",
+      "kind": "availability",
+      "source": "kafka",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": true,
+      "threshold": {
+        "operator": "eq",
+        "value": true
+      },
+      "unit": "boolean",
+      "evidence_ref": "E3"
+    },
+    {
+      "asset_id": "clicks.dlq",
+      "check_id": "clicks.dlq.depth",
+      "kind": "depth",
+      "source": "prometheus",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 0,
+      "threshold": {
+        "operator": "lte",
+        "value": 0
+      },
+      "unit": "count",
+      "evidence_ref": "E4"
+    },
+    {
+      "asset_id": "spark.streaming",
+      "check_id": "spark.streaming.freshness",
+      "kind": "freshness",
+      "source": "prometheus",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 180,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "evidence_ref": "E5"
+    },
+    {
+      "asset_id": "curated.page_views_1m",
+      "check_id": "curated.page_views_1m.freshness",
+      "kind": "freshness",
+      "source": "postgres",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 180,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "evidence_ref": "E6"
+    },
+    {
+      "asset_id": "curated.page_views_1m",
+      "check_id": "curated.page_views_1m.row_count",
+      "kind": "volume",
+      "source": "postgres",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "gt",
+        "value": 0
+      },
+      "unit": "rows",
+      "evidence_ref": "E7"
+    },
+    {
+      "asset_id": "curated.page_views_1m",
+      "check_id": "curated.page_views_1m.quality",
+      "kind": "quality",
+      "source": "soda",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "eq",
+        "value": 1
+      },
+      "unit": "ratio",
+      "evidence_ref": "E8"
+    },
+    {
+      "asset_id": "curated.page_views_1m",
+      "check_id": "curated.page_views_1m.schema",
+      "kind": "schema",
+      "source": "postgres",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "eq",
+        "value": 1
+      },
+      "unit": "ratio",
+      "evidence_ref": "E9"
+    },
+    {
+      "asset_id": "curated.campaign_stats_1m",
+      "check_id": "curated.campaign_stats_1m.freshness",
+      "kind": "freshness",
+      "source": "postgres",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 180,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "evidence_ref": "E10"
+    },
+    {
+      "asset_id": "curated.campaign_stats_1m",
+      "check_id": "curated.campaign_stats_1m.row_count",
+      "kind": "volume",
+      "source": "postgres",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "gt",
+        "value": 0
+      },
+      "unit": "rows",
+      "evidence_ref": "E11"
+    },
+    {
+      "asset_id": "curated.campaign_stats_1m",
+      "check_id": "curated.campaign_stats_1m.quality",
+      "kind": "quality",
+      "source": "soda",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "eq",
+        "value": 1
+      },
+      "unit": "ratio",
+      "evidence_ref": "E12"
+    },
+    {
+      "asset_id": "curated.campaign_stats_1m",
+      "check_id": "curated.campaign_stats_1m.schema",
+      "kind": "schema",
+      "source": "postgres",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "eq",
+        "value": 1
+      },
+      "unit": "ratio",
+      "evidence_ref": "E13"
+    },
+    {
+      "asset_id": "olap.clicks",
+      "check_id": "olap.clicks.freshness",
+      "kind": "freshness",
+      "source": "clickhouse",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 180,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "evidence_ref": "E14"
+    },
+    {
+      "asset_id": "olap.clicks",
+      "check_id": "olap.clicks.row_count",
+      "kind": "volume",
+      "source": "clickhouse",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "gt",
+        "value": 0
+      },
+      "unit": "rows",
+      "evidence_ref": "E15"
+    },
+    {
+      "asset_id": "olap.clicks",
+      "check_id": "olap.clicks.schema",
+      "kind": "schema",
+      "source": "clickhouse",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "eq",
+        "value": 1
+      },
+      "unit": "ratio",
+      "evidence_ref": "E16"
+    },
+    {
+      "asset_id": "olap.page_views_1m",
+      "check_id": "olap.page_views_1m.freshness",
+      "kind": "freshness",
+      "source": "clickhouse",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 180,
+      "threshold": {
+        "operator": "lte",
+        "value": 180
+      },
+      "unit": "seconds",
+      "evidence_ref": "E17"
+    },
+    {
+      "asset_id": "olap.page_views_1m",
+      "check_id": "olap.page_views_1m.row_count",
+      "kind": "volume",
+      "source": "clickhouse",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "gt",
+        "value": 0
+      },
+      "unit": "rows",
+      "evidence_ref": "E18"
+    },
+    {
+      "asset_id": "olap.page_views_1m",
+      "check_id": "olap.page_views_1m.schema",
+      "kind": "schema",
+      "source": "clickhouse",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "eq",
+        "value": 1
+      },
+      "unit": "ratio",
+      "evidence_ref": "E19"
+    },
+    {
+      "asset_id": "dbt.daily_marts",
+      "check_id": "dbt.daily_marts.quality",
+      "kind": "quality",
+      "source": "dbt",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "eq",
+        "value": 1
+      },
+      "unit": "ratio",
+      "evidence_ref": "E20"
+    },
+    {
+      "asset_id": "dbt.daily_marts",
+      "check_id": "dbt.daily_marts.row_count",
+      "kind": "volume",
+      "source": "postgres",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "gt",
+        "value": 0
+      },
+      "unit": "rows",
+      "evidence_ref": "E21"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.availability",
+      "kind": "availability",
+      "source": "api",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": true,
+      "threshold": {
+        "operator": "eq",
+        "value": true
+      },
+      "unit": "boolean",
+      "evidence_ref": "E22"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.p95_latency",
+      "kind": "latency",
+      "source": "prometheus",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 1,
+      "threshold": {
+        "operator": "lte",
+        "value": 1
+      },
+      "unit": "seconds",
+      "evidence_ref": "E23"
+    },
+    {
+      "asset_id": "api",
+      "check_id": "api.error_rate",
+      "kind": "error_rate",
+      "source": "prometheus",
+      "status": "HEALTHY",
+      "observed_at": "2026-12-02T23:11:09.454296+00:00",
+      "value": 0.01,
+      "threshold": {
+        "operator": "lte",
+        "value": 0.01
+      },
+      "unit": "ratio",
+      "evidence_ref": "E24"
+    }
+  ]
+}

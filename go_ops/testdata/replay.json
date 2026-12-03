@@ -1,0 +1,7 @@
+{
+  "status": "consistent",
+  "expected_digest": "066a4f7d7d8c30b010a3fc27e7c8fccf6e868f02187add1d7ebb930491f73024",
+  "actual_digest": "066a4f7d7d8c30b010a3fc27e7c8fccf6e868f02187add1d7ebb930491f73024",
+  "input_digest": "b3915e64caac03377c6cb8792448b94afe65a75d521006b39706dc7f18e1bf0f",
+  "execution_status": "not_executed"
+}
