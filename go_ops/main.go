@@ -8,6 +8,7 @@
 //	go_ops status     --base-url http://localhost:8000
 //	go_ops incident inspect <incident-id|lifecycle.json>
 //	go_ops asset-health --snapshot <file> --registry <file>
+//	go_ops probe
 package main
 
 import (
@@ -20,7 +21,7 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: go_ops <health|topics|freshness|status|incident|asset-health>")
+		fmt.Fprintln(os.Stderr, "usage: go_ops <health|topics|freshness|status|incident|asset-health|probe>")
 		os.Exit(2)
 	}
 	cmd := os.Args[1]
@@ -33,6 +34,13 @@ func main() {
 	}
 	if cmd == "asset-health" {
 		if err := runAssetHealthCommand(os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+	if cmd == "probe" {
+		if err := runProbeCommand(os.Args[2:]); err != nil {
 			fmt.Fprintf(os.Stderr, "error: %v\n", err)
 			os.Exit(1)
 		}
