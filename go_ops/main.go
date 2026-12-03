@@ -6,6 +6,8 @@
 //	go_ops topics     --base-url http://localhost:8000
 //	go_ops freshness  --base-url http://localhost:8000
 //	go_ops status     --base-url http://localhost:8000
+//	go_ops incident inspect <incident-id|lifecycle.json>
+//	go_ops asset-health --snapshot <file> --registry <file>
 package main
 
 import (
@@ -18,10 +20,24 @@ import (
 
 func main() {
 	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: go_ops <health|topics|freshness|status> [--base-url URL]")
+		fmt.Fprintln(os.Stderr, "usage: go_ops <health|topics|freshness|status|incident|asset-health>")
 		os.Exit(2)
 	}
 	cmd := os.Args[1]
+	if cmd == "incident" {
+		if err := runIncidentCommand(os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
+	if cmd == "asset-health" {
+		if err := runAssetHealthCommand(os.Args[2:]); err != nil {
+			fmt.Fprintf(os.Stderr, "error: %v\n", err)
+			os.Exit(1)
+		}
+		return
+	}
 	fs := flag.NewFlagSet(cmd, flag.ExitOnError)
 	baseURL := fs.String("base-url", "http://localhost:8000", "clickstream API base URL")
 	_ = fs.Parse(os.Args[2:])

@@ -17,5 +17,17 @@ go_ops freshness --base-url http://localhost:8000   # latest curated window + st
 go_ops status    --base-url http://localhost:8000   # all of the above
 ```
 
+Incident and asset views (read-only local artifacts):
+
+```bash
+go_ops incident inspect <incident-id|lifecycle.json> --format text
+go_ops asset-health --snapshot ops_copilot/data/health-snapshot.json --format text
+go_ops asset-health --snapshot ops_copilot/data/health-snapshot.json --format json
+```
+
+`incident inspect` returns exit code 1 when the verifier is not `PASS` or the
+approval is denied. `asset-health` returns exit code 1 unless all assets are
+healthy. Neither command executes remediation or arbitrary shell commands.
+
 Exit code is `1` when the API is unhealthy, unreachable, or the pipeline is
 stale beyond 180 seconds.
