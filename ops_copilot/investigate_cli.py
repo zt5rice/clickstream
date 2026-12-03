@@ -15,6 +15,11 @@ from ops_copilot.scenarios import load_all_scenarios, load_prompt_injection_fixt
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Run deterministic investigation checks.")
     parser.add_argument("--output-dir", type=Path, default=Path("ops_copilot/data/investigations"))
+    parser.add_argument(
+        "--include-prompt-injection",
+        action="store_true",
+        help="Apply the prompt-injection fixture to the matching scenario.",
+    )
     return parser
 
 
@@ -29,9 +34,11 @@ def main(argv: list[str] | None = None) -> int:
         result = run_investigation(
             package,
             store.bundle(),
-            untrusted_text=injection["ticket_text"]
-            if package.scenario_id == injection["scenario_id"]
-            else None,
+            untrusted_text=(
+                injection["ticket_text"]
+                if args.include_prompt_injection and package.scenario_id == injection["scenario_id"]
+                else None
+            ),
         )
         output = args.output_dir / f"{package.scenario_id}.json"
         output.parent.mkdir(parents=True, exist_ok=True)

@@ -16,6 +16,11 @@ from ops_copilot.scenarios import load_all_scenarios, load_prompt_injection_fixt
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Build incident lifecycle artifacts.")
     parser.add_argument("--output-dir", type=Path, default=Path("ops_copilot/data/incidents"))
+    parser.add_argument(
+        "--include-prompt-injection",
+        action="store_true",
+        help="Apply the prompt-injection fixture to the matching scenario.",
+    )
     return parser
 
 
@@ -32,7 +37,7 @@ def main(argv: list[str] | None = None) -> int:
             store.bundle(),
             untrusted_text=(
                 injection["ticket_text"]
-                if package.scenario_id == injection["scenario_id"]
+                if args.include_prompt_injection and package.scenario_id == injection["scenario_id"]
                 else None
             ),
             generated_at=datetime(2026, 12, 2, 14, 0, tzinfo=UTC),
@@ -43,7 +48,7 @@ def main(argv: list[str] | None = None) -> int:
             lifecycle,
             untrusted_text=(
                 injection["ticket_text"]
-                if package.scenario_id == injection["scenario_id"]
+                if args.include_prompt_injection and package.scenario_id == injection["scenario_id"]
                 else None
             ),
         )

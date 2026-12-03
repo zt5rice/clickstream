@@ -3,10 +3,11 @@
 This package owns the typed contracts for the clickstream data and pipeline
 operational plane.
 
-**Current scope:** M6-01 and M6-02. It defines the asset registry, reciprocal
-lineage, health snapshot shape, status semantics, and a standard-library
-validator. It can also collect a deterministic fixture snapshot or read live
-clickstream telemetry.
+**Current scope:** M6 operational proof. It defines the asset registry,
+reciprocal lineage, health snapshot shape, status semantics, and
+standard-library validator. It also collects telemetry, correlates incidents,
+collects read-only evidence, applies verification and risk gates, and packages
+report/runbook/audit/replay/evaluation artifacts.
 
 ## Files
 

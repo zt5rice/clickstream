@@ -6,6 +6,9 @@
 
 A resume-building project: **Kafka + Spark/Flink + EKS** real-time clickstream pipeline.
 
+The current operational proof is **M6 — Data & Pipeline Reliability Control
+Plane**: unified asset health plus a controlled incident investigation layer.
+
 - **Design doc:** [DESIGN.md](DESIGN.md) — architecture, tech-stack coverage matrix, milestones, deployment paths.
 - **Stack:** Python, Java/Scala (optional), Apache Kafka, Spark Structured Streaming, optional Flink, PostgreSQL,
   FastAPI (REST/JSON, optional gRPC/WebSockets), Docker, kind, AWS EKS (Terraform), Prometheus/Grafana, GitHub Actions, pytest.
@@ -65,6 +68,43 @@ make test    # run unit + integration tests
 make down    # teardown
 ```
 
+## M6 — Data & Pipeline Reliability Control Plane
+
+This is one project with two modes:
+
+- **Normal mode:** a unified health matrix for 10 core pipeline, table, and
+  service assets.
+- **Incident mode:** correlated signals, read-only evidence, evidence-backed
+  hypotheses, deterministic verification, risk gating, approval, report,
+  runbook, audit, replay, and evaluation.
+
+```mermaid
+flowchart LR
+    A["Pipeline / table / service assets"] --> B["Health snapshots"]
+    B --> C["Asset health matrix"]
+    B --> D["Signal normalizer"]
+    D --> E["Incident correlation"]
+    E --> F["Read-only evidence tools"]
+    F --> G["Verifier + evidence gaps"]
+    G --> H["Tier 1 allow / Tier 2 ask / Tier 3 deny"]
+    H --> I["Human approval"]
+    I --> J["Report + runbook + audit + replay"]
+    J --> K["3-case evaluation + failure slices"]
+```
+
+```bash
+make ops-copilot-health        # normal health matrix
+make ops-copilot-correlate     # alerts -> incidents
+make ops-copilot-evidence      # sanitized evidence bundles
+make ops-copilot-investigate   # hypotheses + verifier + risk gate
+make ops-copilot-lifecycle     # approval/report/runbook/audit/replay
+make ops-copilot-eval          # 3 cases + failure slices
+```
+
+The 5-minute walkthrough is in [docs/incident-demo.md](docs/incident-demo.md).
+All incident data is synthetic or sanitized local fixture data. No remediation
+is executed.
+
 ## Measured metrics (by phase)
 
 Measured on a local run (macOS + colima/Docker, `make up`, steady mode, ~53 min);
@@ -116,9 +156,10 @@ All numbers come from our own demo runs; see `docs/m4-results.md` and
 
 ## Next Steps
 
-Phases 1–5 core scope are complete (local pipeline → data-engineering add-ons →
-kind/Helm/GHCR/Terraform/EKS → SLO/runbooks/load-test/chaos → portfolio
-packaging). Optional/deferred items and the next roadmap live in
+Phases 1–5 and the M6 operational proof are complete (local pipeline →
+data-engineering add-ons → kind/Helm/GHCR/Terraform/EKS →
+SLO/runbooks/load-test/chaos → portfolio packaging → data reliability and
+controlled incident operations). Optional/deferred items and the next roadmap live in
 [PLAN.md](PLAN.md).
 
 ## Phase add-ons index
@@ -132,6 +173,9 @@ packaging). Optional/deferred items and the next roadmap live in
   [docs/eks-run-2026-09-07.md](docs/eks-run-2026-09-07.md).
 - **Phase 4 — reliability**: SLO/error budget, runbooks/PIR, load testing,
   chaos drills — results in [docs/m4-results.md](docs/m4-results.md).
+- **M6 — operational proof**: asset health, alert correlation, read-only
+  evidence, verifier/risk gate, lifecycle/replay, and evaluation —
+  see [docs/incident-demo.md](docs/incident-demo.md).
 - **Design decisions & trade-offs**:
   [docs/design-decisions.md](docs/design-decisions.md).
 
@@ -140,6 +184,9 @@ packaging). Optional/deferred items and the next roadmap live in
 See [docs/demo-checklist.md](docs/demo-checklist.md) for a step-by-step checklist
 (URLs, health checks, PromQL queries, Grafana panels) to run a live demo of the
 local stack.
+
+For the normal-monitoring + incident narrative, see
+[docs/incident-demo.md](docs/incident-demo.md).
 
 ## Phase 4 add-ons — SLO/SLI + error budget (P4-01)
 
@@ -242,13 +289,19 @@ See [docs/data-quality-soda.md](docs/data-quality-soda.md) for details.
 ## Phase 2 add-ons — go_ops CLI (P2-06)
 
 Read-only Go control-plane CLI for the API (`health`, `topics`, `freshness`,
-`status`), pure Go standard library. Built/tested in a pinned `golang` Docker
-image so no local Go toolchain is needed.
+`status`), plus M6 `incident inspect`, `asset-health`, and concurrent `probe`
+commands. It is pure Go standard library, built/tested in a pinned `golang`
+Docker image.
 
 ```bash
 make go-ops-test    # unit tests in golang:1.24.3-alpine
 make go-ops-build   # build go_ops/bin/go_ops
+make go-ops-probe   # concurrent read-only preflight
 ```
+
+The language split is deliberate: Python owns data-quality checks, controlled
+agent orchestration, and evaluation; Go owns small, stateless, read-only
+operational tools. This is not a production Go service claim.
 
 See [go_ops/README.md](go_ops/README.md) for usage.
 
